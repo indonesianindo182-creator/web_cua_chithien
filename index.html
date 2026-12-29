@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập tiếng Anh cuối HK1</title>
+<meta name="claude:search" content="Trang trắc nghiệm tiếng Anh ôn cuối học kỳ 1. Đọc đoạn văn, bấm chọn A, B, C, D, được chấm ngay và tính điểm. Bài điền từ vào quảng cáo và tờ rơi.">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--paper:#fff;--ink:#16302b;--mute:#566b66;--line:#bfd0ca;--pen:#1f49b6;--ok:#dcf2d8;--okl:#2e7d32;--no:#fbe0de;--nol:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1b19;--paper:#172825;--ink:#e6f0ed;--mute:#9db3ad;--line:#345049;--pen:#8fb0ff;--ok:#1d3d22;--okl:#7fd186;--no:#46211f;--nol:#ff9a92}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1b19;--paper:#172825;--ink:#e6f0ed;--mute:#9db3ad;--line:#345049;--pen:#8fb0ff;--ok:#1d3d22;--okl:#7fd186;--no:#46211f;--nol:#ff9a92}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);border-bottom:2px solid var(--pen);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:9}
+main{max-width:680px;margin:auto;padding:12px}
+h1{font:700 1.4rem/1.3 Georgia,serif;margin:8px 0}
+h2{font:700 1.15rem/1.3 Georgia,serif;margin:0 0 8px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}
+.text{white-space:pre-line}
+.text b{color:var(--pen)}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px}
+button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:8px 14px;text-align:left;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pen)}
+.ok{background:var(--ok);border:2px solid var(--okl)}
+.no{background:var(--no);border:2px solid var(--nol)}
+.w .opts{grid-template-columns:1fr}
+.note{color:var(--mute);font-size:.9rem;margin-top:6px}
+</style>
+</head>
+<body>
+<header><strong id="score"></strong><button id="reset">Làm lại</button></header>
+<main>
+<h1>Ôn tập tiếng Anh cuối HK1</h1>
+<p>Bấm vào đáp án để được chấm ngay. Gồm Đủ 110 câu đầu đề: 10 bài điền từ (60 câu), 5 bài đọc điền khuyết (25 câu) và 25 câu sắp xếp (câu 11–25 nằm ở cuối trang).</p>
+<div id="app"></div>
+</main>
+<script>
+// [số câu, [A,B,C,D], đáp án đúng, giải thích]
+const S=[
+{t:"No More Invisible Alleys",p:`A twilight market for safer homes
+From Pressure to Plans: In Old Market Ward, rapid urbanisation has brought jobs closer, yet decent housing has become increasingly (1)___ for rural families seeking better opportunities. Tonight’s market introduces residents (2)___ as temporary dwellers, not as statistics.
+Design That Earns Trust: Follow the arrows (3)___ model rooms that are twice as spacious as the current temporary shelters, clean-water demonstrations, and a tram map showing how infrastructure can reduce congestion. At the repair wall, volunteers and traders will (4)___ common cause with residents demanding safer drains and lawful addresses.
+Spend With Purpose: Taste cheap snacks, (5)___ recycled lanterns, and ask which problems must be addressed first: leaking roofs, poor lighting, and another generation treated as temporary. Every purchase funds repairs and records complaints—proof that comfort should never be (6)___ preserve of residents with safer postcodes.`,q:[
+[1,["affordability","affordably","unaffordable","afford"],2,"become + tính từ"],
+[2,["previously dismissed","previously dismissing","who previously dismissed","had previously dismissed"],0,"Rút gọn mệnh đề bị động"],
+[3,["to","by","with","for"],0,"follow the arrows to: đi theo mũi tên đến"],
+[4,["stand","make","take","hold"],1,"make common cause with: hợp sức với"],
+[5,["buying","to buy","buy","to buying"],2,"Câu mệnh lệnh song song: taste, buy, ask"],
+[6,["an","a","Ø","the"],3,"the preserve of: đặc quyền của"]]},
+{t:"Gen Z & the Housing Squeeze",p:`Why come?
+Flat prices keep (7)___ while starting salaries remain low. For many young workers, buying a first home without family support is no longer realistic.
+What is changing?
+For (8)___ young workers, monthly rent costs an arm and a leg. Some Gen Z workers delay marriage, share small rooms, or move back to the countryside. (9)___ rising housing costs, others migrate to cheaper regions to seek better opportunities.
+What can we discuss?
+Our youth centre will host (10)___ on affordable housing, saving plans and safe renting. The talk will include legal advice and mental-health support, won’t it?
+Join us to understand the housing (11)___ and suggest fairer residential policies for a more stable (12)___.`,q:[
+[7,["going up","settling in","bringing back","getting around"],0,"go up: tăng"],
+[8,["every","much","many","each"],2,"many + danh từ số nhiều"],
+[9,["Beyond the reach of","Under the pressure of","At the cost of","Within the range of"],1,"Dưới áp lực của"],
+[10,["a short public talk","public talk a short","a public short talk","talk a short public"],0,"a + short + public + talk"],
+[11,["comfort","shortage","apology","exhibition"],1,"housing shortage: thiếu nhà ở"],
+[12,["coastal","agricultural","colonial","community"],3,"a stable community: cộng đồng ổn định"]]},
+{t:"From Rural to Urban",p:`As the world transitions from rural to urban living, economic growth and (1)___ advancements are key driving forces. One significant trend is the shift towards (2)___, which aims to create environmentally friendly cities. Urbanisation is creating new opportunities for young people, (3)___ better access to education and employment.
+Governments are investing heavy funds (4)___ young entrepreneurs, paving the way for future urban growth. The key to successful urbanisation is (5)___ a balance between development and sustainability. To ensure long-term success, (6)___ innovative technologies is essential for building smart cities.`,q:[
+[1,["technological","technology","technologies","technologically"],0,"Tính từ đứng trước danh từ"],
+[2,["city sustainable development","sustainable city development","development sustainable city","sustainable development city"],1,"Phát triển đô thị bền vững"],
+[3,["that provided","provided","providing","was provided"],2,"V-ing chỉ kết quả"],
+[4,["to","for","in","with"],2,"invest in: đầu tư vào"],
+[5,["finding","striking","making","setting"],1,"strike a balance: đạt cân bằng"],
+[6,["adopting","to adopt","adopt","adopted"],0,"V-ing làm chủ ngữ"]]},
+{t:"Urbanisation: a global phenomenon",p:`Urbanisation is a global phenomenon affecting millions of people. (7)___ aspect of urbanisation is the growth of slums. This highlights the rapid changes in living conditions for many.
+As cities expand, they often (8)___ challenges such as overcrowding and pollution. These issues require innovative solutions to create sustainable environments.
+The (9)___ of urban areas must be developed to support the increasing population. This includes transportation, housing, and public services.
+Furthermore, urbanisation can lead to social challenges, (10)___ economic growth, it can also contribute to social inequality. This duality must be addressed to ensure equitable development.
+In many cities, the (11)___ of cultures and ideas enriches the urban experience, creating vibrant communities.
+Finally, there is a (12)___ of opportunities for growth and innovation.” Urban areas offer unique chances for individuals and businesses alike.`,q:[
+[7,["Another","The others","Other","Others"],0,"Another + danh từ số ít"],
+[8,["agree with","break away","call off","run into"],3,"run into: gặp phải"],
+[9,["amenities","infrastructure","disarray","spatial dynamics"],1,"infrastructure: cơ sở hạ tầng"],
+[10,["as well as","in search of","in addition to","in pursuit of"],2,"in addition to: ngoài ra"],
+[11,["diversity","uniformity","monotony","disparity"],0,"Sự đa dạng"],
+[12,["variety","assortment","range","spectrum"],0,"a variety of: nhiều loại, đa dạng"]]},
+{t:"WorkWise AI: Your Job Compass for 2026",p:`Future roles are shifting faster than old CVs can follow. WorkWise AI is a career-planning app (1)___ your skills against real vacancies, salary ranges, and new AI regulations, so every suggestion stays relevant to your goals.
+Smart Matches, Less Stress
+Get guidance whether you are still at (2)___ university, between jobs, or returning to work after a break. Receive daily alerts from employers seeking candidates interested (3)___ flexible work, remote interviews, or better wages. Use the built-in planner, which allows you (4)___ repetitive searches, compare benefits, and prepare interview questions. You can also save favourite roles and track changes in demand before deciding your next move.
+Download WorkWise AI today to review clear job data and (5)___ informed career choices with confidence. Whether you are experienced, unemployed, or planning a career shift, (6)___ make planning more rewarding than relying on guesswork—and the future less stressful.`,q:[
+[1,["that checks","who checks","whose checks","which checking"],0,"Đại từ quan hệ chỉ vật"],
+[2,["a","an","the","Ø"],3,"at university: đang học đại học"],
+[3,["in","for","with","at"],0,"interested in"],
+[4,["avoiding","avoid","avoided","to avoid"],3,"allow sb to V"],
+[5,["do","take","make","set"],2,"make choices"],
+[6,["our reviews practical","our practical reviews","practical reviews our","practical our reviews"],1,"sở hữu + tính từ + danh từ"]]},
+{t:"Work Smarter: Your Hybrid Career",p:`Why join our Hybrid Work Clinic?
+(7)___ rising commute costs and stressful office routines, our community career hub offers an evening programme for employees and small employers. It helps you build habits that make remote work rewarding, not tiring.
+What you will practise
+• Create a safe and (8)___ work setup at home, in a shared office, or both.
+• Maintain enough concentration to complete long online tasks (9)___.
+• Understand which poor habits may (10)___ delays, missed deadlines, and weak team messages.
+For employers and team leaders
+Review flexible work regulations, prepare fair interview questions, and learn how to make the right (11)___ when choosing candidates for remote or hybrid roles.
+Who should attend?
+This session suits recent graduates, employees, and managers. Some prefer fully remote work; (12)___ wish they had more face-to-face teamwork.`,q:[
+[7,["Owing to","Rather than","Apart from","As for"],0,"Owing to = because of"],
+[8,["vacant","temporary","hybrid","on-site"],2,"Ở nhà, văn phòng chung hoặc cả hai: hybrid"],
+[9,["effectiveness","effect","effective","effectively"],3,"Trạng từ bổ nghĩa cho complete"],
+[10,["give rise to","keep up with","get down to","make up for"],0,"give rise to: gây ra"],
+[11,["contract","agreement","option","call"],3,"make the right call: quyết định đúng"],
+[12,["other","others","another","each"],1,"some… others…"]]},
+{t:"No More Waiting",p:`YouthBridge Job Sprint
+Struggling (1)___ youth unemployment and unanswered applications? YouthBridge connects young applicants with employers (2)___ value potential, flexible shifts, and communication skills.
+This Week’s Job Menu
+• Check cafés, charities, delivery firms, and tech shops, where vacancies are expected to be filled quickly this week.
+• Build (3)___ for candidates whose references can be checked safely.
+• If you would rather (4)___ job alerts than search alone, set your preferences and let our matcher help.
+• Meet partner employers, review your CV, and learn how to (5)___ experience in casual work.
+Bring your phone, prepare one clear question, and leave with a realistic plan. YouthBridge makes your first step into (6)___ easier.`,q:[
+[1,["with","for","on","by"],0,"struggle with: vật lộn với"],
+[2,["which","whom","whose","who"],3,"who thay cho người, làm chủ ngữ"],
+[3,["profile a card","profile card a","a card profile","a profile card"],3,"a profile card: thẻ hồ sơ"],
+[4,["receiving","to receive","receive","had received"],2,"would rather + V nguyên mẫu"],
+[5,["gain","collect","make","take"],0,"gain experience: tích lũy kinh nghiệm"],
+[6,["employ","employment","employer","employed"],1,"sau giới từ cần danh từ: việc làm"]]},
+{t:"Skill-Mix Studio",p:`Make your CV more employable
+Some candidates highlight software, data tools, and academic qualifications; (7)___ put teamwork and communication first. Strong applicants show both.
+Core check: Technical skills include coding, spreadsheets, reports, and (8)___. Last Monday, a career adviser said, “Employers are checking profiles today.” She reported that employers were checking profiles that day.
+People check: Soft skills help you communicate with colleagues, assist customers, and stay calm under pressure. They are not “nice extras”; they protect performance when a job becomes demanding.
+Action card
+• New employees often (9)___ extra responsibilities during busy weeks.
+• (10)___ on-the-job training, employers look for clear emails and respectful feedback.
+• A certificate may be a strong (11)___, but it cannot replace reliability.
+• Choose examples that show your (12)___ skills across different jobs.`,q:[
+[7,["much others","another","each other","many others"],3,"some… many others…"],
+[8,["online meeting tools","meeting online tools","tools meeting online","online tools meeting"],0,"công cụ họp trực tuyến"],
+[9,["take after","take over","take on","take in"],2,"take on: đảm nhận"],
+[10,["Consequently","Alongside","Except for","In addition"],1,"Alongside: cùng với"],
+[11,["requirement","reference","qualification","application"],2,"bằng cấp, chứng chỉ"],
+[12,["role-based","organisational","task-oriented","transferable"],3,"kỹ năng chuyển đổi được giữa các công việc"]]},
+{t:"Unsung Heroes Workshop Series",p:`Are you tired of reading the same old history lessons? (1)___ passionate student deserves to discover the complete, true story of human progress, not just a single biased perspective.
+(2)___ traditional textbooks heavily focus on powerful elite figures, our brand-new online workshop series aims to change that unfair narrative. History teaches us a (3)___ lesson about how easily marginalized voices can be erased from our collective memory over time.
+Therefore, this interactive course will bring to (4)___ the incredible life achievements of overlooked women, LGBTQ+ pioneers, and courageous activists. We strongly believe that learning about these diverse trailblazers is (5)___ simply memorizing dry dates for your upcoming high school graduation exams.
+You should (6)___ in our program today to unlock these hidden stories and rewrite the past with us!`,q:[
+[1,["Every","All","Most","Many"],0,"Every + danh từ số ít"],
+[2,["However","Despite","Although","Furthermore"],2,"Although + mệnh đề"],
+[3,["stark","mild","vague","trivial"],0,"a stark lesson: bài học rõ ràng, khắc nghiệt"],
+[4,["focus","light","play","attention"],1,"bring to light: đưa ra ánh sáng"],
+[5,["as inspiring than","inspiringer than","more inspiring than","more inspiring as"],2,"so sánh hơn với tính từ dài"],
+[6,["to enrolling","to enroll","enrolling","enroll"],3,"should + V nguyên mẫu"]]},
+{t:"Advancing your career",p:`In today’s fast-paced environment, many people are seeking (7)___ opportunities to advance their careers.
+• It’s important to (8)___ from the crowd by showcasing your unique skills and experiences.
+• A strong (9)___ can make a significant difference in landing your dream job.
+• When applying for positions, keep in mind that (10)___ your qualifications, employers also look for cultural fit within their teams.
+• The (11)___ is evolving, with remote work becoming more common and accepted.
+• Furthermore, many companies are offering a (12)___ of benefits to attract and retain talent.`,q:[
+[7,["the others","other","another","others"],1,"other + danh từ số nhiều"],
+[8,["bring in","come about","stand out","fall into"],2,"stand out: nổi bật"],
+[9,["presentation","reference","proposal","portfolio"],3,"portfolio: hồ sơ năng lực"],
+[10,["in case of","in front of","in light of","in addition to"],3,"ngoài bằng cấp ra"],
+[11,["workplace","labor force","professional landscape","career development"],2,"bối cảnh nghề nghiệp"],
+[12,["plenty","variety","amount","deal"],1,"a variety of"]]},
+{a:1,t:"Sắp xếp 1",p:`a. John: Well, we have the client meeting on Thursday, so we should prepare the presentation first. I think we should focus on that today.
+b. John: Hey Alice, we need to organize our tasks for this week. Do you have a minute?
+c. Alice: Sure, John! I was just going through my to-do list. What should we prioritize?`,q:[[1,["a-b-c","c-a-b","b-c-a","c-b-a"],2,"Chào và mở lời → đồng ý, hỏi → trả lời"]]},
+{a:1,t:"Sắp xếp 2",p:`a. Lucas: That might work, since the flexible shift would not interfere with my online classes.
+b. Lucas: I’m thinking about taking on a part-time job in the hospitality industry, but I’m worried about the night shift.
+c. Emma: My cousin works as a waiter and says the manager usually arranges shifts quite flexibly for students.`,q:[[2,["b-c-a","c-a-b","a-b-c","b-a-c"],0,"Lo lắng → thông tin → phản hồi"]]},
+{a:1,t:"Sắp xếp 3",p:`a. Ryan: That sounds more flexible than my current casual work, so I might apply for it tonight.
+b. Ryan: I’ve been doing repetitive data-entry tasks, and the low salary makes it stressful after long commutes.
+c. Chloe: My company just advertised a remote content moderator position with better income and fewer strict shift regulations.`,q:[[3,["a-b-c","b-c-a","c-a-b","b-a-c"],1,"Than phiền → gợi ý → quyết định"]]},
+{a:1,t:"Sắp xếp 4",p:`a. Ben: Oh, it’s been one of those hectic days, you know? I woke up late this morning and had to rush through my whole routine. I barely had time for breakfast.
+b. Anna: Hey Ben, how’s your day been so far? You seem a bit tired.
+c. Anna: I know the feeling. I had a busy morning too, but I tried to start my day slowly. I find that it helps me feel less stressed.`,q:[[4,["a-b-c","c-a-b","c-b-a","b-a-c"],3,"Hỏi → trả lời → đồng cảm"]]},
+{a:1,t:"Sắp xếp 5",p:`a. Ryan: Charging by bag sounds fair, but families in smaller flats may have nowhere to store sorted waste safely.
+b. Chloe: Our apartment block will test QR-coded rubbish bags next month to reduce overflowing bins in the crowded basement.
+c. Chloe: True, so the trial should include extra collection days before calling careless residents the problem.`,q:[[5,["c-a-b","a-b-c","b-a-c","b-c-a"],2,"Thông báo → lo ngại → đồng ý (True)"]]},
+{a:1,t:"Sắp xếp 6",p:`a. Emily: Are they mainly worried about noise, or do they think the stalls will block the pavement?
+b. Emily: That could protect sleep without killing extra employment, the balance the city keeps missing.
+c. Emily: The empty land under the metro line may become a night market for young traders.
+d. Jake: A closing time and a clear walking lane might help; the trader group also offered to collect litter.
+e. Jake: It sounds lively, but residents above the station already complain about motorbikes and late music.`,q:[[6,["a-e-c-d-b","c-d-a-e-b","b-e-a-d-c","c-e-a-d-b"],3,"Ý tưởng → phàn nàn → hỏi rõ → giải pháp → nhận xét"]]},
+{a:1,t:"Sắp xếp 7",p:`a. David: That’s interesting. So, what’s driving this shift from rural to urban areas?
+b. Anna: Hi David! I heard you’re visiting Vietnam for the first time. What do you think of the cities here?
+c. Anna: Well, the main factor is economic development. As Vietnam’s economy has grown, especially after the economic reforms in the 1980s, industries and businesses have expanded in urban areas. This has created a demand for labor, attracting people from the countryside.
+d. Anna: You’re absolutely right! Vietnam has been undergoing a major process of urbanization over the last few decades. More and more people are moving from rural areas to cities in search of better job opportunities and living standards.
+e. David: Hi Anna! Yes, I’m really impressed. I’ve been to Hanoi and Ho Chi Minh City, and I’ve noticed a lot of construction going on. It seems like Vietnam is rapidly urbanizing.`,q:[[7,["b-e-d-a-c","b-a-c-e-d","d-a-b-c-a","e-a-b-d-c"],0,"Chào hỏi → nhận xét → xác nhận → hỏi nguyên nhân → giải thích"]]},
+{a:1,t:"Sắp xếp 8",p:`a. Ethan: I’m worried I won’t meet their production targets, since I’ve never worked in such a demanding job before.
+b. Mia: If you concentrate on communication skills and stay organised, your performance will improve quickly.
+c. Ethan: I found a freelance design position online, but the employer requires strong organisational skills and fast delivery.
+d. Mia: They usually provide on-the-job training at first, so inexperienced candidates can still gain experience gradually.
+e. Ethan: That helps a lot. I’ll accept the offer and show enthusiasm during the trial period.`,q:[[8,["c-a-d-b-e","c-d-a-b-e","a-d-c-b-e","e-b-c-d-a"],1,"Hai người nói luân phiên: c → d → a → b → e"]]},
+{a:1,t:"Sắp xếp 9",p:`a. Noah: That could suit me, because I prefer something less repetitive than doing the same tasks every day.
+b. Lily: You could try applying for a retail assistant position where you greet customers and design displays.
+c. Noah: I’ve been doing casual work as a warehouse assistant, but the job is quite demanding and poorly paid.
+d. Lily: That type of role may give you a chance to gain experience and improve your communication skills.
+e. Noah: That sounds more rewarding. I’ll update my CV and apply for a vacancy this weekend.`,q:[[9,["c-a-b-d-e","a-c-b-d-e","c-d-a-b-e","c-b-a-d-e"],3,"Vấn đề → gợi ý → hưởng ứng → thêm lợi ích → quyết định"]]},
+{a:1,t:"Sắp xếp 10",p:`a. Alice: Alright, I’ll finish gathering the data, and once you're done with the budget section, we can combine everything.
+b. Alice: Hey John, I just realized we forgot to include the budget details in the presentation. Should we add that now or leave it out?
+c. John: Sounds good. Also, I just received an email from the client asking for some additional information. I’ll forward it to you so you can include it in the report.
+d. Alice: Okay, no problem. I’ll make sure to review the new details before I send the report to you for the final check.
+e. John: Good catch, Alice! We definitely need to include the budget section. Let’s add it to the slides after we finish the data. I’ll work on that part.`,q:[[10,["b-e-a-c-d","e-b-c-a-d","a-b-c-e-d","b-d-c-e-a"],0,"b → e (Good catch) → a → c → d"]]},
+{a:1,w:1,t:"Đọc 1: Urbanisation and health",p:`Urbanisation can make a health system look modern while leaving basic care oddly unreachable. New apartment towers, factories and transport links may arrive before clinics, pharmacies and preventive teams are distributed across the same map. A district can therefore become better connected economically while its residents become harder to reach medically. When minor infections, pregnancy checks or chronic conditions are delayed, hospital wards begin to absorb needs (18)___.
+The pressure is not simply numerical. People in rented rooms or informal jobs may live far from registered providers, work shifts that do not match clinic hours, or lack documents for subsidised care, a pattern (19)___. Municipal leaders often answer by expanding hospitals or announcing specialist departments. (20)___. If vaccination, screening and early treatment remain distant, the system still meets many residents only after their conditions have worsened.
+Digital booking systems and mobile clinics may reduce some delays, (21)___, especially in districts where stable addresses, internet access and paid time off are unevenly available. The deeper challenge is therefore not merely to treat illness once it reaches the hospital, but (22)___.`,q:[
+[18,["which planners may misread as evidence that migration alone causes overcrowding","that primary care should have addressed before they became costly emergencies","and local clinics have treated similar cases as signs that prevention works","because officials assume that hospital capacity can entirely replace neighbourhood screening"],1,"needs that...: nhu cầu lẽ ra tuyến cơ sở phải giải quyết sớm"],
+[19,["with healthcare access shaped by paperwork, clinic hours, and unstable living conditions","turned irregular schedules and insecure housing into barriers to routine medical care","where paperwork requirements and clinic-hour limits make subsidising care harder to reach","that proves unstable living conditions, not eligibility rules are the only obstacle to healthcare"],0,"Cụm with + danh từ + V3 tóm lại ý câu trước"],
+[20,["As a result, specialist departments should take over prevention once clinics become crowded","In practice, emergency investment proves that local screening is less urgent than treatment","Even so, hospital capacity can hide weak primary care rather than improve everyday access","For this reason, hospital expansion makes access depend less on neighbourhood providers nearby"],2,"Ý tương phản với việc mở rộng bệnh viện"],
+[21,["as if online appointment slots alone made clinic location less important","provided they are paired with guidance that residents can actually use","with hospital equipment becoming the reason residents avoid preventive care","by shifting responsibility for accessibility from providers to patients themselves"],1,"provided: với điều kiện là"],
+[22,["whether emergency departments can make preventive care seem less urgent","rather than connecting local clinics with the planning of new districts","while adding health desks after housing projects become fully occupied already","to build prevention, registration and screening into the city's growth itself"],3,"not merely to..., but to..."]]},
+{a:1,w:1,t:"Đọc 2: Revitalizing Forgotten Neighborhoods",p:`Urban renewal represents a critical approach to addressing the decline of once-vibrant neighborhoods in cities worldwide. The abandoned factories, which once employed thousands of local residents, now stand as painful reminders of economic shifts that devastated these communities. In recent years, significant investments have transformed these forgotten spaces into thriving cultural and residential hubs. Historic buildings are being restored to their former glory; (18)___. Had the city officials not intervened with comprehensive urban renewal programs, these once-thriving neighborhoods would have continued their descent into decay. Community engagement proves essential in successful revitalization efforts, ensuring that original residents benefit from improvements rather than being displaced. The belief that these neighborhoods could once again become vibrant communities, despite decades of neglect and disinvestment, (19)___. Local businesses are receiving economic incentives to establish themselves in renewed areas; consequently, employment opportunities for residents are increasing dramatically. Effective urban renewal must balance preserving historical character while accommodating modern needs through thoughtful infrastructure improvements. When executed properly, these projects create sustainable, inclusive environments that honor the past while embracing the future. Urban planners must always consider the social (20)___. The integration of green spaces and sustainable technologies, once considered optional in urban design, has become imperative for climate resilience in renewed neighborhoods. Gentrification remains a significant challenge that policymakers must address through rent stabilization measures and affordable housing requirements. Not only does thoughtful urban renewal enhance physical environments, (21)___ who have endured years of systemic neglect. The most successful revitalization initiatives incorporate extensive community input, ensuring (22)___.`,q:[
+[18,["meanwhile, advanced environmental regulations are challenging the established norms of industrial production systems","conversely, recent medical discoveries have revolutionized the traditional approaches to cancer treatment protocols","meanwhile, new affordable housing units are addressing the critical shortage of quality homes","furthermore, digital technologies are transforming the fundamental principles of global communications networks"],2,"Đúng chủ đề nhà ở đô thị"],
+[19,["has inspired dedicated educational institutions to implement innovative teaching methods","has motivated countless community organizations to partner with government agencies","has enabled leading scientific laboratories to discover fundamental quantum particles","has encouraged numerous medical researchers to investigate tropical disease treatments"],1,"Đúng chủ đề cộng đồng"],
+[20,["while economic theories predict market fluctuations based on historical trading patterns","and marine biologists document coral bleaching throughout vulnerable reef ecosystems","but quantum physics challenges our perception while creating theoretical paradoxes","and cultural impacts of their designs to ensure truly equitable development"],3,"the social and cultural impacts"],
+[21,["whom scientists believe could adapt to climate changes through evolution","which digital innovations disrupt and transform economic models across industries","but it also fosters social cohesion and restores civic pride among residents","having examined literary works and analyzed philosophical concepts throughout centuries"],2,"Not only..., but also..."],
+[22,["that the transformation reflects collective aspirations rather than external impositions","which illustrated marine ecosystems thrived despite increasing ocean acidification levels","quantum computers will solve complex problems beyond classical computational limitations","scientific communities recognize contribute significantly to climate research efforts"],0,"ensuring that + mệnh đề"]]},
+{a:1,w:1,t:"Đọc 3: The Trial Shift",p:`At a small hotel beside the railway station, the manager advertised a job vacancy for a front desk assistant, (18)___. The advertisement mentioned flexible shifts, a modest starting wage, and regular contact with guests. It also stated that applicants did not need a tourism degree, provided that they could communicate clearly and learn procedures quickly. Within a week, more than forty candidates had submitted CVs. The manager reviewed the applications carefully, (19)___.
+One applicant, Mina, almost did not apply for the position. She had worked as a babysitter and had volunteered at a charity shop, but she worried that her experience was irrelevant to the hospitality industry. During the interview, however, the interviewer asked how she handled nervous parents, late payments, and sudden changes in schedule. Mina began to see that those tasks were relevant to the position, (20)___.
+The final stage was a paid trial shift. New candidates were paired with experienced employees before they were asked to greet guests, take calls, or collect payment. This arrangement was used to assess applicants who performed basic duties (21)___. After three hours, Mina made one mistake with a room number, but she corrected it politely and stayed calm under pressure. She was offered the job the next morning; (22)___.`,q:[
+[18,["a position offering academic qualifications rather than requiring communication skills","a qualification requiring communication skills rather than a front desk position","a position requiring communication skills rather than formal academic qualifications","a position replacing communication skills with formal academic qualifications"],2,"Đồng vị ngữ giải thích vị trí tuyển"],
+[19,["what each candidate’s experience showed about the listed duties","which checked each candidate’s experience against the listed duties","although each candidate’s experience was checked against the listed duties","with each candidate’s experience checked against the duties listed"],3,"with + danh từ + V3"],
+[20,["although they replaced responsibility with formal workplace experience","because they showed responsibility rather than formal workplace experience","while responsibility seemed less relevant than workplace experience","because workplace experience made her responsibility less relevant"],1,"Công việc cũ thể hiện tinh thần trách nhiệm"],
+[21,["required by guests to interact with them while experienced employees remained nearby","and the applicants greeted guests while experienced employees remained nearby","require direct guest interaction from employees while applicants only remained nearby","requiring them to interact with guests while experienced employees remained nearby"],3,"Rút gọn: duties requiring them to..."],
+[22,["practical training can reveal a candidate’s suitability better than assumptions","and practical training is useful, assumptions can reveal suitability more clearly","because assumptions seem reliable, practical training may hide a candidate’s suitability","revealing suitability through assumptions can be better than practical training"],0,"Thử việc cho thấy sự phù hợp"]]},
+{a:1,w:1,t:"Đọc 4: Finding the Right Fit at Work",p:`In the past, a job advertisement (18)___ often asked mainly for an academic qualification and several years of experience. Today, many employers still care about those details, but they also want to know how a candidate communicates, solves problems, and learns during a demanding week. When a company has to fill a vacancy, it is no longer enough for applicants simply to submit a CV and list qualifications.
+This shift has opened up opportunities for people who gained experience through casual work, voluntary projects, or on-the-job training. (19)___. As a result, some inexperienced applicants may still be invited to an interview if they can explain what they have actually done. Before the interview, shortlisted candidates are often required to prepare (20)___, so that both sides can discuss whether the position is suitable.
+The change also affects employees after they are hired. Flexible schedules can benefit workers who commute long distances or look after family members. Yet flexibility can also become unfair if expectations are unclear. Having received no clear rules about communication outside working hours, (21)___. Therefore, responsible employers define when workers should be available and when they may stop checking messages. The best workplace policies do not simply reward the longest hours. They help employees perform duties well, learn on the job, and understand the responsibilities attached to each role. In that kind of workplace, (22)___.`,q:[
+[18,["where traditional employers published vacancies","was published by a traditional employer","which was published by a traditional employer","publishing vacancies for a traditional employer"],2,"Mệnh đề quan hệ; câu đã có động từ chính asked"],
+[19,["For employers, the central question is whether those experiences are relevant to the position","For candidates, every casual task becomes a qualification once it is written very professionally","For interviewers, academic results should replace experience when applications include references","For employees, voluntary work is useful only after an employer offers full-time training officially"],0,"Nối ý về kinh nghiệm và nhà tuyển dụng"],
+[20,["what the listed duties suggest about the company’s future training plans","a short account in which their experience matches the duties listed","a short account explaining how their experience matches the duties listed","because their experience matches the duties listed in a short account"],2,"prepare + danh từ + V-ing"],
+[21,["commuters may consider every schedule a flexible benefit","managers may treat every message as a useful regulation","workers may treat every message as an urgent demand","employers may view every worker as an overtime problem"],2,"Người không nhận được quy định là nhân viên"],
+[22,["every vacancy becomes profitable when employees accept duties without questions from employers","a rewarding job depends on responsibility, fairness, and shared growth rather than pressure alone","salary matters less because qualified candidates usually prefer casual work to promotion anyway","employment regulations matter only when inexperienced staff refuse to take on responsibility at work"],1,"Kết luận của đoạn"]]},
+{a:1,w:1,t:"Đọc 5: Navigating Modern Challenges",p:`In an era defined by rapid technological advancement, (18)___. Many employees now find themselves adapting to new tools and methods that transform how tasks are completed and how teams collaborate.
+One significant trend is the increasing reliance on digital communication. (19)___. As people work remotely, the absence of face-to-face interactions can lead to miscommunications and a lack of clarity in projects. This shift underscores the need for effective communication strategies that can bridge the gap created by virtual environments.
+Moreover, the skills required for success in today’s job market are evolving. (20)___. This necessity for continuous learning emphasizes the importance of lifelong education. As industries change, employees must embrace new learning opportunities to thrive and adapt to shifting demands.
+Additionally, the emphasis on work-life balance has never been more pronounced. (21)___. This trend reflects a growing recognition that a satisfied workforce is a productive one, driving companies to implement policies that foster a healthier work environment.
+To succeed in this new landscape, networking plays a critical role. (22)___. Establishing relationships within and outside one’s industry can provide invaluable insights and resources that enhance career growth.`,q:[
+[18,["the world of work, which is experiencing significant shifts","the world of work is undergoing changes, that are unprecedented","having undergone unprecedented changes, the world of work is adapting","the world of work is undergoing unprecedented changes"],3,"Cần mệnh đề hoàn chỉnh"],
+[19,["This led to a new way of connecting, which sometimes create misunderstandings","This has lead to a new way of connecting, which can sometimes create misunderstandings","This has led to a new way of connecting, which can sometimes create misunderstandings","This has led to a new way of connecting, that can sometimes create misunderstandings"],2,"has led; sau dấu phẩy dùng which"],
+[20,["Workers must continually upskill to remain competitive","Workers must continually upskilling to remain competitive","Workers must continually upskill for remaining competitive","Workers must continually upskill so they remain competitive"],0,"upskill to V: chỉ mục đích"],
+[21,["Many companies are now offering flexible schedules to support their employees’ well-being","Many companies now offers flexible schedules to support their employees’ well-being","Many companies are now offering flexible schedules for supporting their employees’ well-being","Many companies are now offering flexible schedules that support their employees’ well-being"],0,"to V chỉ mục đích"],
+[22,["Building connections opens doors to opportunities and leads to collaborations","Building connections can open doors to opportunities and lead to collaborations","Building connections can open doors to opportunities which lead to collaborations","To build connections can open doors to opportunities and lead to collaborations"],1,"V-ing làm chủ ngữ; can + V"]]},
+{a:1,t:"Sắp xếp 11",p:`Dear David,
+a. I think as we grow older, we begin to appreciate the hard work and dedication teachers put into their roles. They don’t just teach subjects—they teach us valuable life lessons too. I often find myself thinking back to the lessons she shared about history, but also about how to approach challenges in life.
+b. I recently reconnected with Mrs. Johnson, my high school history teacher, and realized how much her passion for teaching influenced me.
+c. I hope you’re doing well! I’ve been reflecting a lot lately on the importance of teachers. It’s amazing how they shape our lives and inspire us.
+d. In many ways, teachers are like guides, helping us discover our potential. It’s so easy to forget the impact they had when we were younger, but now I see how much they shape our character and future.
+e. What are your thoughts on the importance of respecting teachers? Do you have any teachers who inspired you in a similar way?
+Looking forward to hearing from you!
+Best,`,q:[[11,["d-a-c-b-e","b-a-d-c-e","c-b-a-d-e","e-d-a-b-c"],2,"Hỏi thăm → kể về cô giáo → suy ngẫm → hỏi lại"]]},
+{a:1,t:"Sắp xếp 12",p:`Dear CityLink Passengers,
+We hope your week is going well.
+a. Passengers requested it because Eastfield has grown rapidly, while the nearest tram stop remains far away.
+b. To handle that concern, senior and student fares will stay, and paper tickets remain available at the community office.
+c. We will review complaints and travel data before deciding whether the route should become permanent.
+d. From early June, our team will test a low-emission shuttle between Eastfield flats and Central Station each busy morning.
+e. Some residents, however, worry that QR-only payment may exclude older passengers and increase daily expenses.
+Thank you for sharing your views.
+Best,
+CityLink Customer Team`,q:[[12,["d-e-a-b-c","d-a-e-b-c","a-d-e-b-c","d-a-b-e-c"],1,"Thông báo → lý do → lo ngại → giải pháp → xem xét"]]},
+{a:1,t:"Sắp xếp 13",p:`Dear Sarah,
+a. Actually, I’ve been thinking about organizing a local event – maybe a community clean-up or a sustainability workshop – to get more people involved and raise awareness. It could be a great way to inspire others to take action, and it would be fun, too. What do you think?
+b. Also, I came across a few local organizations that are working on environmental projects like tree planting and habitat restoration. It could be really rewarding for us to volunteer with them, maybe even together. If you’re interested, I’d love to get involved in one of these initiatives with you!
+c. It’s great to hear from you! I completely agree with you. Small changes do add up. I’ve also been supporting local farmers’ markets and reducing food waste by planning meals better. I’ve started composting, too!
+d. As for encouraging others, I’ve been talking to my friends about using less plastic, and a few of them have started bringing reusable bags. I think starting small and sharing ideas is key.
+e. Keep up the great work, and I’ll keep thinking of more ways we can help the environment together. Let’s catch up soon!
+Best,
+LK`,q:[[13,["d-a-c-b-e","a-b-c-d-e","c-d-a-b-e","e-d-a-b-c"],2,"Đáp thư → khuyến khích → ý tưởng → thêm → kết"]]},
+{a:1,t:"Sắp xếp 14",p:`Dear Ms Carter,
+We appreciate your recent application and hope you are doing well.
+a. Following our review process, we are delighted to offer you the position of customer service assistant in our organisation.
+b. You will also be expected to attend a short training session to familiarise yourself with workplace regulations.
+c. Kindly respond within three working days so that we can finalise your employment and prepare your schedule.
+d. Your previous experience in interacting with customers and handling payment tasks was considered highly relevant.
+e. To proceed, you are required to submit a confirmation of acceptance and provide a suitable start date.
+We look forward to welcoming you to our team.
+Best regards,
+Recruitment Team`,q:[[14,["b-a-c-d-e","a-d-b-e-c","a-c-b-d-e","b-c-a-d-e"],1,"Mời làm → lý do → đào tạo → xác nhận → hạn trả lời"]]},
+{a:1,t:"Sắp xếp 15",p:`Dear Mr Johnson,
+I hope you are doing well. My final semester has been quite busy recently.
+a. I recently came across your advertisement for a social media assistant position, which seems highly relevant to my academic background.
+b. These experiences helped me gain practical communication skills and improve my ability to work under pressure.
+c. During my internship, I was responsible for designing displays and interacting with customers through digital platforms.
+d. Although I am still developing professionally, I am willing to learn and take on responsibilities with enthusiasm.
+e. I would be available for an interview next week and can start work immediately after graduation.
+Thank you for your time and consideration.
+Best,
+Liam`,q:[[15,["a-c-b-d-e","e-c-b-d-a","e-d-b-c-a","a-c-d-e-b"],0,"Ứng tuyển → kinh nghiệm → kỹ năng → thái độ → phỏng vấn"]]},
+{a:1,t:"Sắp xếp 16",p:`a. As a result, many prefer freelance or hybrid roles, which allow them to work flexibly and avoid long commutes.
+b. This shift in preference has also influenced employers to reconsider traditional workplace regulations and offer more benefits.
+c. For instance, a content creator may manage tasks through a shared folder, respond to clients, and track performance online.
+d. Young employees today often value flexibility and meaningful experience over a fixed salary in a repetitive job.
+e. However, such freedom requires strong self-discipline, or productivity may decrease despite fewer working hours.`,q:[[16,["d-c-e-a-b","d-c-a-b-e","d-a-e-b-c","d-a-c-e-b"],3,"Chủ đề → kết quả → ví dụ → tuy nhiên → ảnh hưởng"]]},
+{a:1,t:"Sắp xếp 17",p:`a. This trend reflects a growing preference for independence, especially among young workers who value flexibility over long-term stability.
+b. Many people today are choosing freelance or short-term employment instead of traditional full-time jobs.
+c. As a result, employers must adapt their recruitment strategies to attract suitable candidates in a competitive market.
+d. For instance, a delivery worker or online seller may organise their schedule flexibly and work without fixed schedules.
+e. However, such freedom can also give rise to financial instability if income is not managed carefully.`,q:[[17,["b-a-e-d-c","b-d-a-e-c","b-a-d-e-c","a-b-d-e-c"],2,"Chủ đề → xu hướng → ví dụ → mặt trái → kết quả"]]},
+{a:1,t:"Sắp xếp 18",p:`a. As urbanization grows, compact living offers a practical and sustainable solution to space and economic challenges, reflecting a broader cultural shift toward minimalist, conscious living.
+b. Downsizing to smaller homes reflects a shift toward minimalist lifestyles that prioritize efficiency, sustainability, and reduced consumption.
+c. Psychologically, smaller spaces promote mindful consumption, reduce stress, and improve focus by limiting possessions and creating clutter-free environments.
+d. Recently, compact living has become popular, especially in cities where space and housing costs are limited.
+e. Compact living reduces resource use, energy consumption, and waste. Many smaller homes use sustainable technologies, like solar panels and energy-efficient appliances, contributing to eco-friendly living.`,q:[[18,["d-b-e-c-a","c-d-e-b-a","b-e-d-c-a","e-c-b-d-a"],0,"Mở bài → các lợi ích → kết luận"]]},
+{a:1,t:"Sắp xếp 19",p:`a. At a coastal school near the new residential blocks, students used a simple booking app to water spinach beds before class.
+b. Therefore, rooftop gardens should be treated as small learning spaces, not cheap decorations that solve urban heat by themselves.
+c. As urbanisation covers more open ground with hard concrete, some schools are turning flat roofs into gardens instead of leaving them empty.
+d. The project made the top-floor rooms cooler, but it also created extra work during dry weeks when water pressure fell.
+e. The idea attracts support because it brings agriculture into the city and gives children contact with nature above crowded streets.`,q:[[19,["c-a-e-d-b","c-e-a-d-b","e-c-a-d-b","c-e-d-a-b"],1,"Bối cảnh → ý tưởng → ví dụ → kết quả → kết luận"]]},
+{a:1,t:"Sắp xếp 20",p:`a. However, these changes also bring challenges. Automation and AI are replacing some jobs, especially in manufacturing and customer service.
+b. The world of work is changing rapidly. Thanks to technology, traditional office jobs are no longer the only career option. Remote work, freelancing, and the gig economy have become popular, offering more flexibility. People can now work from anywhere, allowing for better work-life integration and global collaboration.
+c. To address this, companies are focusing more on employee well-being, offering benefits like flexible hours and wellness programs.
+d. In conclusion, the future of work is full of opportunities but requires adaptability, continuous learning, and a focus on health and well-being.
+e. Workers need to continuously update their skills to stay competitive in the job market. At the same time, mental health in the workplace is becoming a growing concern as remote work blurs the line between personal and professional life.`,q:[[20,["e-b-a-c-d","c-a-b-e-d","a-e-b-c-d","b-a-e-c-d"],3,"Mở bài → thách thức → giải pháp → kết luận"]]},
+{a:1,t:"Sắp xếp 21",p:`a. However, it also presents challenges such as time zone differences, cultural misunderstandings, and the need for effective communication across languages.
+b. With the rise of remote work, outsourcing, and multinational companies, businesses can now tap into talent from all corners of the world.
+c. In the modern economy, the concept of a global workforce has become increasingly prevalent.
+d. Despite these obstacles, the global workforce continues to grow, making the world of work more interconnected and dynamic than ever before.
+e. This has opened up opportunities for people to collaborate across borders, bringing together diverse perspectives and skills. A global workforce allows companies to access specialized expertise, reduce costs, and operate more efficiently.`,q:[[21,["c-d-e-a-b","c-a-d-b-e","c-e-b-a-d","c-b-e-a-d"],3,"Mở bài → nguyên nhân → lợi ích → thách thức → kết"]]},
+{a:1,t:"Sắp xếp 22",p:`a. This situation can make young employees feel under pressure, especially when they are expected to choose stable jobs instead of following their own interests.
+b. In some families, older generations still expect young people to follow stable career paths and avoid unusual job choices.
+c. However, many Gen Z workers prefer to explore different roles and gain experience across various fields before settling down.
+d. Such differences in perspective may lead to misunderstandings about what a successful career should look like.
+e. To bridge this gap, it is important for both sides to communicate openly and consider each other’s expectations.`,q:[[22,["b-a-c-d-e","c-b-d-a-e","b-c-d-a-e","b-d-c-a-e"],0,"This situation (a) nối trực tiếp với kỳ vọng ở b"]]},
+{a:1,t:"Sắp xếp 23",p:`a. This can give rise to stress, especially when workers feel they must always be available to respond to messages or complete tasks.
+b. As digital platforms expand, more Gen Z employees are employed in online-based roles instead of traditional office jobs.
+c. While this environment increases accessibility and income opportunities, it may interfere with work-life balance.
+d. Employers therefore need to create clear boundaries and regulations to protect employee well-being and maintain productivity.
+e. Without such measures, even highly skilled candidates may struggle to perform effectively despite their qualifications.`,q:[[23,["e-d-c-a-b","b-c-a-d-e","b-c-a-e-d","e-b-a-d-c"],1,"Xu hướng → mặt trái → căng thẳng → giải pháp → nếu thiếu"]]},
+{a:1,t:"Sắp xếp 24",p:`a. As central banks pursue expansionary monetary policies, many investors turn to gold as a hedge against currency devaluation and inflation.
+b. One significant factor in the rise of gold prices is inflation. With low interest rates and stimulus measures in place, the value of fiat currencies has weakened, making gold an attractive alternative.
+c. However, gold prices are also affected by the strength of the U.S. dollar. A stronger dollar typically leads to lower gold prices, while a weaker dollar boosts gold demand. In conclusion, gold prices are influenced by a complex mix of economic policies, market trends, and geopolitical factors, making it a key asset to monitor in global markets.
+d. The price of gold has always been a key indicator of economic stability, serving as a safe-haven asset in times of uncertainty. Recently, gold prices have risen sharply, driven by factors such as inflation, global economic instability, and geopolitical tensions.
+e. Additionally, demand from emerging markets, particularly in China and India, continues to support gold prices due to its cultural and economic significance.`,q:[[24,["d-a-b-e-c","d-e-b-a-c","d-b-c-a-e","d-c-e-b-a"],0,"d mở bài, e bổ sung, c kết luận"]]},
+{a:1,t:"Sắp xếp 25",p:`a. That explanation is convincing until the same plans include expensive cafés and serviced flats that former residents cannot afford to enter, let alone rent.
+b. In many fast-growing river cities, the most heated urbanisation debate today is not about taller skylines but about who moves when flood defences are built.
+c. For this reason, climate-ready urbanisation should measure success by safer streets, stable communities, and reliable public facilities, not by cleaner photos of a waterfront.
+d. Officials often present new riverside parks as public infrastructure because trees, ponds, and wider paths can absorb heavy rain better than narrow roads and old drains.
+e. One neighbourhood report showed this tension clearly: after families were relocated, flooding decreased, yet the number of small repair shops also fell sharply nearby.`,q:[[25,["b-d-a-e-c","b-a-d-e-c","d-b-a-e-c","b-d-e-a-c"],0,"Vấn đề → giải thích → phản biện → dẫn chứng → kết luận"]]}
+];
+const KEY="hk1-ans";let ans={};
+try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const L="ABCD",app=document.getElementById("app");
+function draw(){
+let right=0,done=0,h="";
+S.forEach((s,i)=>{
+h+=`<section class="${s.w?"w":""}"><h2>${s.a?"":"Bài "+(i+1)+". "}${s.t}</h2><div class="text">${s.p.replace(/\((\d+)\)___/g,"<b>($1) ______</b>")}</div>`;
+s.q.forEach(([n,o,c,why])=>{
+const id=i+"-"+n,pick=ans[id],good=[].concat(c);
+if(pick!==undefined){done++;if(good.includes(pick))right++}
+h+=`<div class="q"><strong>Câu ${n}</strong><div class="opts">`+o.map((x,k)=>{
+const cls=pick===undefined?"":good.includes(k)?"ok":k===pick?"no":"";
+return `<button class="${cls}" data-id="${id}" data-k="${k}">${L[k]}. ${x}${cls=="ok"?" ✓":cls=="no"?" ✗":""}</button>`}).join("")+`</div>${pick===undefined?"":`<div class="note">${why}</div>`}</div>`});
+h+="</section>"});
+app.innerHTML=h;
+document.getElementById("score").textContent=`Đúng ${right}/${done}, đã làm ${done}/${S.reduce((t,s)=>t+s.q.length,0)}`;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
+app.onclick=e=>{const b=e.target.closest("button");if(!b||ans[b.dataset.id]!==undefined)return;ans[b.dataset.id]=+b.dataset.k;save();draw()};
+let armed=false;const r=document.getElementById("reset");
+r.onclick=()=>{if(!armed){armed=true;r.textContent="Bấm lần nữa để xóa";setTimeout(()=>{armed=false;r.textContent="Làm lại"},3000);return}armed=false;r.textContent="Làm lại";ans={};save();draw()};
+draw();
+</script>
+</body>
+</html>
